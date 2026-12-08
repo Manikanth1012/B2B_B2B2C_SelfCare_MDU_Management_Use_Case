@@ -1,0 +1,17 @@
+Source: https://github.com/petergyang/human-review
+Commit: f9a55812f6f37e2c53da6ec26c52ef7a489485d6 (v0.8.2, 2026-09-17)
+Audited and installed: 2026-12-08
+
+Install method: SKILL.md copied (what `human-review setup` writes), with every
+command pinned from `npx -y human-review` to `npx -y human-review@0.8.2`.
+Verified: npm tarball 0.8.2 src/ is byte-identical to the audited GitHub commit.
+`setup` was NOT run (it would also write AGENTS.md).
+
+Audit notes: server binds 127.0.0.1 only; Host-header check vs DNS rebinding;
+per-run token (constant-time) on all /api routes; URL review limited to
+loopback hosts; pasted-image writes confined to <file dir>/assets/; 131/131
+upstream tests pass; npm audit (runtime deps) 0 vulnerabilities.
+Behaviour to know: plain HTML files are autosaved to disk while the user edits;
+Markdown preview loads Mermaid from cdn.jsdelivr.net (version-pinned);
+state kept in ~/.human-review.
+To upgrade: re-audit the new version, then change the pinned version in SKILL.md.
