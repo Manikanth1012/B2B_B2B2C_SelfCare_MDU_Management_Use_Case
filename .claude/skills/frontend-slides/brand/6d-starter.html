@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6D Starter Deck</title>
+    <!--
+      6D REFERENCE DECK: shows every brand slide type in the right order
+      (dark cover, light content, dark section divider, light content, dark closing).
+      For preview it links the brand CSS files. A DELIVERED deck must inline
+      viewport-base.css + brand/6d-brand.css + brand/6d-logos.css into one
+      <style> block so it is a single self-contained file.
+      No external font or CDN links: Calibri (or Carlito) is a local font.
+    -->
+    <link rel="stylesheet" href="../viewport-base.css">
+    <link rel="stylesheet" href="6d-brand.css">
+    <link rel="stylesheet" href="6d-logos.css">
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+    <!-- === 1. COVER (dark): skyline overlay, 6D logo top, product badge, title, orange rule === -->
+    <section class="slide dark cover active visible" data-title="Cover">
+        <span class="logo logo-6d-white reveal" role="img" aria-label="6D Technologies"></span>
+        <span class="product-badge reveal"><span class="logo logo-aarya" role="img" aria-label="AARYA"></span>AARYA AI ENGINE</span>
+        <h1 class="reveal">[Deck Title: Outcome-Led, Under Ten Words]</h1>
+        <div class="rule reveal"></div>
+        <p class="subtitle reveal">[One-line subtitle stating the business outcome for the audience]</p>
+        <p class="meta reveal">[Customer / Event]  |  [Month YYYY]  |  Confidential</p>
+    </section>
+
+    <!-- === 2. CONTENT (light): header bar + cards + callout === -->
+    <section class="slide light" data-title="Cards">
+        <header class="header-bar">
+            <div class="titles"><span class="eyebrow">[Section name]</span><h2>[Slide title stating the takeaway]</h2></div>
+            <div class="logos"><span class="logo logo-aarya" role="img" aria-label="AARYA"></span><span class="divider"></span><span class="logo logo-6d-white" role="img" aria-label="6D Technologies"></span></div>
+        </header>
+        <div class="body">
+            <p class="tagline reveal">[Italic "so what" line: why this slide matters]</p>
+            <div class="grid-4">
+                <div class="card reveal"><span class="num">01</span><h3>[Capability]</h3><p>[Feature, benefit and outcome in about twelve words]</p></div>
+                <div class="card navy reveal"><span class="num">02</span><h3>[Capability]</h3><p>[Feature, benefit and outcome in about twelve words]</p></div>
+                <div class="card reveal"><span class="num">03</span><h3>[Capability]</h3><p>[Feature, benefit and outcome in about twelve words]</p></div>
+                <div class="card navy reveal"><span class="num">04</span><h3>[Capability]</h3><p>[Feature, benefit and outcome in about twelve words]</p></div>
+            </div>
+            <div class="callout reveal"><span class="kicker">The verdict</span><h3>[One-sentence conclusion the audience should remember]</h3><p>[Supporting proof point, standard reference (e.g. TMF API) or source]</p></div>
+        </div>
+        <footer class="slide-footer"><span class="source">Source: [cite source]</span><span class="conf">© 6D Technologies | Confidential</span><span class="page">2</span></footer>
+    </section>
+
+    <!-- === 3. CONTENT (light): KPIs + branded table === -->
+    <section class="slide light" data-title="KPIs and table">
+        <header class="header-bar">
+            <div class="titles"><span class="eyebrow">[Section name]</span><h2>[Quantified impact headline]</h2></div>
+            <div class="logos"><span class="product-word">Infinity</span><span class="divider"></span><span class="logo logo-6d-white" role="img" aria-label="6D Technologies"></span></div>
+        </header>
+        <div class="body">
+            <div class="split">
+                <div style="display:flex;flex-direction:column;gap:40px">
+                    <div class="kpi reveal"><span class="value">[XX%]</span><span class="label">[Metric name]</span><span class="sub">[Baseline, period and source]</span></div>
+                    <div class="kpi orange reveal"><span class="value">[N wks]</span><span class="label">[Time-to-market metric]</span><span class="sub">[Baseline, period and source]</span></div>
+                </div>
+                <div class="reveal" style="display:flex;flex-direction:column;gap:12px">
+                    <table class="brand">
+                        <thead><tr><th>Capability</th><th>TMF Open API</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>[Capability]</td><td>[TMF6xx]</td><td><span class="chip navy">Available</span></td></tr>
+                            <tr><td>[Capability]</td><td>[TMF6xx]</td><td><span class="chip navy">Available</span></td></tr>
+                            <tr><td>[Capability]</td><td>[TMF6xx]</td><td><span class="chip orange">Roadmap</span></td></tr>
+                            <tr><td>[Capability]</td><td>[TMF6xx]</td><td><span class="chip">Partner</span></td></tr>
+                        </tbody>
+                    </table>
+                    <span class="caption">Table 1: [Table title]</span>
+                </div>
+            </div>
+        </div>
+        <footer class="slide-footer"><span class="source">Source: [cite source]</span><span class="conf">© 6D Technologies | Confidential</span><span class="page">3</span></footer>
+    </section>
+
+    <!-- === 4. SECTION DIVIDER (dark): number, title, orange rule === -->
+    <section class="slide dark section-divider" data-title="Section">
+        <span class="number reveal">02</span>
+        <h2 class="reveal">[Section Title]</h2>
+        <div class="rule reveal"></div>
+        <p class="reveal">[Optional one-line framing of what this section answers]</p>
+    </section>
+
+    <!-- === 5. CONTENT (light): process timeline + bullets === -->
+    <section class="slide light" data-title="Process">
+        <header class="header-bar">
+            <div class="titles"><span class="eyebrow">[Section name]</span><h2>[How it works, end to end]</h2></div>
+            <div class="logos"><span class="logo logo-6d-white" role="img" aria-label="6D Technologies"></span></div>
+        </header>
+        <div class="body">
+            <p class="tagline reveal">[One request, multiple governed steps]</p>
+            <div class="timeline reveal">
+                <div class="step"><span class="dot">1</span><h4>[Step]</h4><p>[What happens, which system]</p></div>
+                <div class="step"><span class="dot">2</span><h4>[Step]</h4><p>[What happens, which system]</p></div>
+                <div class="step"><span class="dot">3</span><h4>[Step]</h4><p>[What happens, which system]</p></div>
+                <div class="step"><span class="dot">4</span><h4>[Step]</h4><p>[What happens, which system]</p></div>
+                <div class="step"><span class="dot">5</span><h4>[Step]</h4><p>[What happens, which system]</p></div>
+            </div>
+            <div class="grid-2 reveal">
+                <ul class="brand"><li>[Point one, one line]</li><li>[Point two, one line]</li><li>[Point three, one line]</li></ul>
+                <div class="callout orange"><span class="kicker">Call to action</span><h3>[Decision or next step requested]</h3></div>
+            </div>
+        </div>
+        <footer class="slide-footer"><span class="source">Source: [cite source]</span><span class="conf">© 6D Technologies | Confidential</span><span class="page">5</span></footer>
+    </section>
+
+    <!-- === 6. CLOSING (dark): 6D logo centred, title, rule, CTA === -->
+    <section class="slide dark closing" data-title="Closing">
+        <span class="logo logo-6d-white reveal" role="img" aria-label="6D Technologies"></span>
+        <h2 class="reveal">Thank You</h2>
+        <div class="rule reveal"></div>
+        <p class="reveal">[Presenter name, title]  |  [contact]</p>
+        <span class="cta reveal">[Next step, e.g. Schedule the solution workshop]</span>
+    </section>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER: stage scaling + keyboard / touch / wheel nav
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.current = 0;
+        const scale = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+        };
+        scale(); addEventListener('resize', scale);
+        addEventListener('keydown', (e) => {
+            if (e.target.isContentEditable) return;
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.go(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.current - 1); }
+            if (e.key === 'Home') this.go(0);
+            if (e.key === 'End') this.go(this.slides.length - 1);
+        });
+        let x0 = null;
+        addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) this.go(this.current + (dx < 0 ? 1 : -1)); x0 = null; });
+        let lock = false;
+        addEventListener('wheel', (e) => { if (lock || Math.abs(e.deltaY) < 30) return; lock = true; this.go(this.current + (e.deltaY > 0 ? 1 : -1)); setTimeout(() => (lock = false), 600); }, { passive: true });
+        this.go(0);
+    }
+    go(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, n) => { s.classList.toggle('active', n === this.current); s.classList.toggle('visible', n === this.current); });
+    }
+}
+window.presentation = new SlidePresentation();
+window.presentation.goToSlide = (i) => window.presentation.go(i);
+</script>
+</body>
+</html>

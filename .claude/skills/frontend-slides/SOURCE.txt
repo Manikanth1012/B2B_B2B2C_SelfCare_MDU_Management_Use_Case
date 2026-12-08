@@ -1,3 +1,11 @@
 Source: https://github.com/zarazhangrui/frontend-slides
 Commit: 9906a34d640d2111f724544cbc50f7f130569ae1 (v2.1.0, 2026-06-23)
 Audited and installed: 2026-12-08
+
+Local modifications (6D Technologies branding, 2026-12-08):
+- SKILL.md: added "6D BRAND PRIORITY" section; 6D-mode overrides in Design Aesthetics,
+  Phase 1, Phase 2, Phase 3, Phase 4, Phase 6A (public-deploy guard); supporting-files table.
+- html-template.md: font-link comment notes 6D decks use no external fonts.
+- Added brand/: 6D_BRAND.md, 6d-brand.css, 6d-logos.css (generated), 6d-starter.html, assets/*.png
+  (logos copied from public/brand/ of this repo).
+Re-apply these changes if upgrading from upstream.

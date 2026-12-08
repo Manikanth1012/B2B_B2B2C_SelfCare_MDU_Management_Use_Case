@@ -1,11 +1,25 @@
 ---
 name: frontend-slides
-description: Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.
+description: Create 6D Technologies-branded, animation-rich HTML presentations from scratch or by converting PowerPoint files. Applies 6D brand guidelines (Calibri, Navy/Royal Blue/Orange/Teal palette, sandwich structure, 6D and AARYA logos) by default. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.
 ---
 
 # Frontend Slides
 
 Create zero-dependency, animation-rich HTML presentations that run entirely in the browser.
+
+## 6D BRAND PRIORITY (READ FIRST: OVERRIDES EVERYTHING BELOW)
+
+Every deck this skill produces is a **6D Technologies deck by default**. Before doing anything else, read [brand/6D_BRAND.md](brand/6D_BRAND.md). It is the highest-priority design instruction in this skill.
+
+**Precedence:** brand/6D_BRAND.md, then the Fixed Stage Rules, then everything else. Where any later section conflicts with the 6D brand, the brand wins. In particular, in 6D mode:
+
+- **Ignore** the "Design Aesthetics" guidance to pick distinctive fonts, avoid system fonts, vary palettes or add atmospheric backgrounds. 6D decks use **Calibri only** (Carlito fallback), the **6D palette only**, and **no external font or CDN links**.
+- **Do not use** STYLE_PRESETS.md or bold-template-pack for 6D decks. They exist only for non-6D mode.
+- **Always** follow the sandwich structure (dark cover, light content slides with a Royal Blue header bar, dark section dividers, dark closing slide) and place logos per brand/6D_BRAND.md section 4.
+- **Always** inline `viewport-base.css` + `brand/6d-brand.css` + `brand/6d-logos.css`, and build from the patterns in [brand/6d-starter.html](brand/6d-starter.html).
+- **Default classification is Confidential**: `© 6D Technologies | Confidential` in every content-slide footer.
+
+**Non-6D mode** applies only when the user explicitly says the deck is *not* for 6D: a personal project, another company's brand, or "ignore the 6D branding". Then follow the original workflow below unchanged. If unsure, stay in 6D mode. Never ask "do you want 6D branding?".
 
 ## Core Principles
 
@@ -16,6 +30,8 @@ Create zero-dependency, animation-rich HTML presentations that run entirely in t
 5. **Fixed 16:9 Stage (NON-NEGOTIABLE)** — Every deck uses a 1920×1080 slide canvas scaled as a whole to the viewport. Slides must stay 16:9 on every screen, including phones. Do not reflow slide content to fit the device.
 
 ## Design Aesthetics
+
+> **6D mode:** this whole section is replaced by brand/6D_BRAND.md. Apply it only in non-6D mode.
 
 You tend to converge toward generic, "on distribution" outputs. In frontend design, this creates what users call the "AI slop" aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.
 
@@ -88,6 +104,8 @@ When enhancing existing presentations, fixed-stage fitting is the biggest risk:
 
 ## Phase 1: Content Discovery (New Presentations)
 
+**6D mode:** skip any branding or visual-style questions; the brand is fixed. Also ask for (a) the product lockup to feature (AARYA / Infinity / Lynx / none) and (b) the audience and classification, defaulting to Confidential. If the user provides customer logos, confirm they may be shown.
+
 **Ask ALL questions together** so the user fills everything out at once. If the current environment provides a native structured-question UI, use it; otherwise ask in one concise message with clearly numbered choices:
 
 **Question 1 — Purpose** (header: "Purpose"):
@@ -131,7 +149,17 @@ If user provides an image folder:
 
 **This is the "show, don't tell" phase.** Most people can't articulate design preferences in words.
 
-### Step 2.0: Generate 3 Style Previews Directly
+### Step 2.0 (6D mode): Brand-Compliant Cover Previews
+
+In 6D mode, do **not** use the preset / bold-template / wildcard mix below. Generate 3 cover-slide previews that all obey brand/6D_BRAND.md and differ only in *composition within the brand*:
+
+- **A: Corporate Classic:** skyline cover, product badge, centred title (the 6d-starter pattern).
+- **B: Data-Forward:** same cover structure with a 3-KPI strip (placeholders if no sourced figures) under the subtitle.
+- **C: Executive Minimal:** larger title, more negative space, no badge, product named in the meta line.
+
+The user's pick changes only cover composition and content density. Palette, fonts, header bars and logos stay identical. If the user says "just build it", skip previews and use A.
+
+### Step 2.0: Generate 3 Style Previews Directly (non-6D mode)
 
 Based on purpose, audience, mood, and content density, generate 3 distinct single-slide HTML previews showing typography, colors, animation, and overall aesthetic.
 
@@ -237,7 +265,15 @@ If the user selected a self-generated custom wildcard, treat that preview's CSS 
 - [viewport-base.css](viewport-base.css) — Mandatory CSS (include in full)
 - [animation-patterns.md](animation-patterns.md) — Animation reference for the chosen feeling
 
-**Key requirements:**
+**Key requirements (6D mode):**
+
+- Read [brand/6D_BRAND.md](brand/6D_BRAND.md) and [brand/6d-starter.html](brand/6d-starter.html) first
+- Single self-contained HTML file: inline the FULL contents of viewport-base.css, brand/6d-brand.css and brand/6d-logos.css in the `<style>` block
+- No `<link>` to any font or CDN; Calibri/Carlito only
+- Sandwich structure, Royal Blue header bar on every content slide, footer with `© 6D Technologies | Confidential` and page number
+- Before delivery, render screenshots and check: no overflow or overlap, every logo visible, only brand colours, no text-only slides
+
+**Key requirements (non-6D mode):**
 
 - Single self-contained HTML file, all CSS/JS inline
 - Include the FULL contents of viewport-base.css in the `<style>` block
@@ -254,7 +290,7 @@ When converting PowerPoint files:
 1. **Extract content** — Run `python scripts/extract-pptx.py <input.pptx> <output_dir>` (install python-pptx if needed: `pip install python-pptx`)
 2. **Confirm with user** — Present extracted slide titles, content summaries, and image counts
 3. **Style selection** — Proceed to Phase 2 for style discovery
-4. **Generate HTML** — Convert to chosen style, preserving all text, images (from assets/), slide order, and speaker notes (as HTML comments)
+4. **Generate HTML** — In 6D mode, restyle into the 6D brand (discard the source deck's fonts and colours; replace old logos with 6D/product logos). Otherwise convert to the chosen style. Either way, preserve all text, images (from assets/), slide order, and speaker notes (as HTML comments)
 
 ---
 
@@ -285,6 +321,8 @@ Options:
 If the user declines, stop here. If they choose one or both, proceed below.
 
 ### 6A: Deploy to a Live URL (Vercel)
+
+> **6D mode guard:** 6D decks are Confidential by default, and Vercel `--prod` deploys are **public**. Recommend PDF export instead. Deploy only if the user explicitly confirms the content is cleared for public release; say plainly that anyone with the link can view it.
 
 This deploys the presentation to Vercel — a free hosting platform. The link works on any device (phones, tablets, laptops) and stays live until the user takes it down.
 
@@ -368,6 +406,10 @@ This captures each slide as a screenshot and combines them into a PDF. Perfect f
 
 | File                                               | Purpose                                                              | When to Read              |
 | -------------------------------------------------- | -------------------------------------------------------------------- | ------------------------- |
+| [brand/6D_BRAND.md](brand/6D_BRAND.md)             | **6D brand rules: highest priority**                                 | Always, before Phase 1    |
+| [brand/6d-brand.css](brand/6d-brand.css)           | 6D tokens and slide components; inline in every 6D deck              | Phase 3 (generation)      |
+| [brand/6d-logos.css](brand/6d-logos.css)           | 6D / AARYA logos as data URIs; inline in every 6D deck               | Phase 3 (generation)      |
+| [brand/6d-starter.html](brand/6d-starter.html)     | Reference 6D deck: cover, content, section, closing patterns         | Phase 2–3                 |
 | [STYLE_PRESETS.md](STYLE_PRESETS.md)               | 12 curated visual presets with colors, fonts, and signature elements | Phase 2 (style selection) |
 | [bold-template-pack/selection-index.json](bold-template-pack/selection-index.json) | Compact bold template metadata for candidate selection | Phase 2 (style selection) |
 | [bold-template-pack/templates/*/preview.md](bold-template-pack/templates/) | Lightweight style cards for shortlisted bold title previews | Phase 2 after shortlisting |
